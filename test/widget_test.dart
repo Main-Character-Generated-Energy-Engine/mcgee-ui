@@ -27,6 +27,7 @@ void main() {
       MainApp(
         home: CameraCapturePage(
           ioApiKeyOverride: 'sk-or-test',
+          ioFishAudioKeyOverride: 'test-fish-key',
           userProfileStore: _MemoryUserProfileStore('Ari'),
           narrativeMemoryStore: _MemoryNarrativeMemoryStore(),
         ),
@@ -112,6 +113,7 @@ void main() {
       MainApp(
         home: CameraCapturePage(
           ioApiKeyOverride: 'sk-or-test',
+          ioFishAudioKeyOverride: 'test-fish-key',
           userProfileStore: _MemoryUserProfileStore('Ari'),
           narrativeMemoryStore: _MemoryNarrativeMemoryStore(),
         ),
@@ -188,6 +190,7 @@ void main() {
       MainApp(
         home: CameraCapturePage(
           ioApiKeyOverride: 'sk-or-test',
+          ioFishAudioKeyOverride: 'test-fish-key',
           userProfileStore: profile,
           narrativeMemoryStore: _MemoryNarrativeMemoryStore(),
         ),
@@ -238,6 +241,7 @@ void main() {
       MainApp(
         home: CameraCapturePage(
           ioApiKeyOverride: 'sk-or-test',
+          ioFishAudioKeyOverride: 'test-fish-key',
           userProfileStore: profile,
           narrativeMemoryStore: _MemoryNarrativeMemoryStore(throwOnClear: true),
         ),

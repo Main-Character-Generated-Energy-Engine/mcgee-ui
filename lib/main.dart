@@ -64,11 +64,13 @@ class CameraCapturePage extends StatefulWidget {
   const CameraCapturePage({
     super.key,
     this.ioApiKeyOverride,
+    this.ioFishAudioKeyOverride,
     this.userProfileStore,
     this.narrativeMemoryStore,
   });
 
   final String? ioApiKeyOverride;
+  final String? ioFishAudioKeyOverride;
   final UserProfileStore? userProfileStore;
   final NarrativeMemoryStore? narrativeMemoryStore;
 
@@ -668,7 +670,7 @@ class _CameraCapturePageState extends State<CameraCapturePage>
       String? fishAudioCredential;
       if (!kIsWeb) {
         fishAudioCredential = fishAudioTransportCredential(
-          await loadDefaultFishAudioKey(),
+          widget.ioFishAudioKeyOverride ?? await loadDefaultFishAudioKey(),
         );
       }
 
