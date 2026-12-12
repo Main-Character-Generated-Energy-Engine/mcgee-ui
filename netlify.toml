@@ -2,6 +2,12 @@
   publish = "build/web"
 
 [[redirects]]
+  from = "https://mcgee-narrator.netlify.app/*"
+  to = "https://mcgee.arivibes.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
