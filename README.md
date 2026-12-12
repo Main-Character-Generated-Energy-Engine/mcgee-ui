@@ -17,8 +17,7 @@ checksums are configured for Linux x64, macOS x64/ARM64, and Windows x64.
 Android and iOS development need their respective host toolchains.
 Install the [GitHub CLI (`gh`)](https://cli.github.com/) on the host if you use
 GitHub commands or agent workflows that require it; mise does not install it.
-Deploying uses the shared Netlify CLI from the host's global mise configuration.
-It installs on first use; no project-local CLI or synchronization is needed.
+The production deploy command uses Wrangler to publish Cloudflare Pages and its private narration relay.
 
 Enable [mise shell activation](https://mise.jdx.dev/shell-setup.html) once in
 your shell's startup file, then open a new terminal:
@@ -109,15 +108,15 @@ ignored local file:
 | `flutter analyze` | Check Dart code. |
 
 The web build calls `/api/narration/responses`; the server adds the OpenAI key.
-No provider keys are embedded in browser assets. `netlify/functions/narration.mjs`
+No provider keys are embedded in browser assets. `relay/narration.mjs`
 and the local relay use the same Responses handler, with a fixed model and token
 limit. OpenAI handles text and camera vision with `gpt-5.6-terra`.
-Fish requests go through `netlify/functions/speech.mjs` in production and
+Fish requests go through `relay/speech.mjs` in production and
 `scripts/speech-dev.mjs` locally. Fish's HTTP TTS endpoint does not accept our
 browser CORS preflight, and its TTS WebSocket requires an authorization header
 that browser WebSockets cannot set. The Fish key stays on the server. The
 relays currently have no user sign-in; secure and meter them before opening
-the site to others. Netlify applies a per-IP request rate limit. Native builds read the local keys
+the site to others. The private Cloudflare Worker limits each provider route to 30 requests per minute per IP at each Cloudflare location. Native builds read the local keys
 at runtime and use Fish WebSocket directly.
 
 ## Manual browser end-to-end test
@@ -203,7 +202,7 @@ audio, title fade, playback delay, and any failed stage.
 | `lib/src/` | Narration engine, OpenAI, and native Fish adapters. |
 | `lib/direct_narration_renderer.dart` | Sends each complete web passage to speech. |
 | `lib/direct_http_speech_synthesizer.dart` | Receives streamed HTTP speech in the browser. |
-| `netlify/functions/speech.mjs` | Authenticates to Fish and relays the audio stream. |
+| `relay/speech.mjs` | Authenticates to Fish and relays the audio stream. |
 | `web/narration_audio.js` | Plays MP3 chunks through MediaSource. |
 | `scripts/e2e-server.mjs` | Mock provider and inspection endpoint. |
 
@@ -222,10 +221,12 @@ to that struggle and develops a small character arc.
 
 ## Deploy
 
-The Netlify site is `mcgee-narrator`. Set `OPENAI_API_KEY` and
-`FISH_AUDIO_API_KEY` as Netlify server environment variables. Run `netlify login` and complete authentication in your
-host browser, then run `netlify link` for a new checkout and
-`npm run deploy`. That command
-runs tests, builds the web app, and deploys the static assets with the speech
-and narration functions. Web builds require no provider credentials. The launcher does not upload local
-secrets; configure both keys in Netlify before deploying.
+Production uses the Cloudflare Pages project `mcgee` at https://mcgee.arivibes.com.
+Pages sends `/api/*` to the private `mcgee-narration-relay` Worker through a
+service binding. The Worker has no public URL. Put `OPENAI_API_KEY` and
+`FISH_AUDIO_API_KEY` on that Worker using Wrangler secrets. Static files are
+served directly by Pages.
+
+Run `npx --yes wrangler@4.173.1 login` with an account that can deploy Pages
+and Workers, then run `npm run deploy` in the mise environment. This tests the
+app, builds Flutter web, publishes the Worker and uploads the Pages build.

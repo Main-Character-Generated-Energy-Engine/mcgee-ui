@@ -24,10 +24,6 @@ const mode = process.argv[2];
 if (!["dev", "e2e", "build", "deploy", "check"].includes(mode)) {
   throw new Error("Usage: node scripts/web.mjs dev|e2e|build|deploy|check");
 }
-if (mode === "deploy" && spawnSync("netlify", ["--version"], { stdio: "ignore" }).status !== 0) {
-  throw new Error("Netlify CLI unavailable; run mise exec -- netlify --version to prepare the shared host tool.");
-}
-
 if (mode === "check") {
   credential("OPENAI_API_KEY", ".secrets/openai-key");
   credential("FISH_AUDIO_API_KEY", ".secrets/fishaudio-key");
@@ -64,5 +60,8 @@ if (mode === "dev" || mode === "e2e") {
     run("npm", ["test"]);
   }
   run("flutter", ["build", "web", "--release"]);
-  if (mode === "deploy") run("netlify", ["deploy", "--prod", "--dir=build/web"]);
+  if (mode === "deploy") {
+    run("npx", ["--yes", "wrangler@4.173.1", "deploy", "--config", "relay/wrangler.jsonc"]);
+    run("npx", ["--yes", "wrangler@4.173.1", "pages", "deploy", "build/web", "--project-name=mcgee", "--branch=main"]);
+  }
 }

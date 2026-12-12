@@ -19,10 +19,10 @@ relative to it.
   `.secrets/` files or environment variables. Never print or commit them.
 - Keep speech on Fish `s2.1-pro-free` for all voices. OpenRouter writes text;
   it is not a speech fallback. See `lib/src/openrouter/openrouter_voice_option.dart`
-  and `netlify/functions/speech.mjs` for the model selection.
+  and `relay/speech.mjs` for the model selection.
 - Keep the browser audio response streaming: Fish body → relay body → Flutter
   stream → `web/narration_audio.js`. Do not collect the whole MP3 before
-  playback. The local relay and Netlify function use the same speech handler.
+  playback. The local relay and Cloudflare Worker use the same speech handler.
 - The web writer completes and validates each passage before speech. Native
   builds use Fish WebSocket; the web build uses HTTP streaming through the
   relay because Fish's raw TTS API is not directly callable from this browser

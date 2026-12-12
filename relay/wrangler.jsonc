@@ -1,0 +1,11 @@
+{
+  "name": "mcgee-narration-relay",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "ratelimits": [
+    { "name": "REQUEST_LIMITER", "namespace_id": "67820134", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { once } from "node:events";
-import { handleNarration } from "../netlify/functions/narration.mjs";
+import { handleNarration } from "../relay/narration.mjs";
 import { startSpeechServer } from "../scripts/speech-dev.mjs";
 
 const payload = { model: "gpt-5.6-terra", instructions: "Narrate the scene.",

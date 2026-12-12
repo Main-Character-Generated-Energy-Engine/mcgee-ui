@@ -1,6 +1,8 @@
+import { Buffer } from "node:buffer";
+
 const maximumBodyBytes = 2 * 1024 * 1024;
 
-export async function handleNarration(request, { apiKey = process.env.OPENAI_API_KEY, fetcher = fetch } = {}) {
+export async function handleNarration(request, { apiKey, fetcher = fetch } = {}) {
   const origin = request.headers.get("origin");
   const cors = origin && /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin)
     ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" } : {};
@@ -64,9 +66,3 @@ export async function handleNarration(request, { apiKey = process.env.OPENAI_API
     return Response.json({ error: "Narration provider is unavailable." }, { status: 502, headers });
   }
 }
-
-export default handleNarration;
-export const config = {
-  path: "/api/narration/responses",
-  rateLimit: { windowSize: 60, windowLimit: 30, aggregateBy: ["ip"] },
-};

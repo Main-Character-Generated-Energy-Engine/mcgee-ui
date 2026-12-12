@@ -4,7 +4,7 @@ const voices = new Set([
   "1e5902ed8ddf433b88a717444bb90510",
 ]);
 
-export async function handleSpeech(request, { apiKey = process.env.FISH_AUDIO_API_KEY, fetcher = fetch } = {}) {
+export async function handleSpeech(request, { apiKey, fetcher = fetch } = {}) {
   const origin = request.headers.get("origin");
   const cors = origin && /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(origin)
     ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" }
@@ -61,9 +61,3 @@ export async function handleSpeech(request, { apiKey = process.env.FISH_AUDIO_AP
     return Response.json({ error: "Speech provider is unavailable." }, { status: 502, headers });
   }
 }
-
-export default handleSpeech;
-export const config = {
-  path: "/api/speech",
-  rateLimit: { windowSize: 60, windowLimit: 30, aggregateBy: ["ip"] },
-};

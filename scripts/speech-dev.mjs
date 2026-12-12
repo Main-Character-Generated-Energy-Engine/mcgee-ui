@@ -1,8 +1,8 @@
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
-import { handleNarration } from "../netlify/functions/narration.mjs";
-import { handleSpeech } from "../netlify/functions/speech.mjs";
+import { handleNarration } from "../relay/narration.mjs";
+import { handleSpeech } from "../relay/speech.mjs";
 
 export function startSpeechServer({ port = 8767, host = "127.0.0.1", apiKey, openAiApiKey, fetcher } = {}) {
   const server = createServer(async (req, res) => {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { handleSpeech } from "../netlify/functions/speech.mjs";
+import { handleSpeech } from "../relay/speech.mjs";
 
 const payload = {
   text: "Ari opens the door.",

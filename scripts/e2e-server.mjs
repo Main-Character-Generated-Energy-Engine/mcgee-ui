@@ -2,8 +2,8 @@ import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { Readable } from "node:stream";
 import { resolve } from "node:path";
-import { handleNarration } from "../netlify/functions/narration.mjs";
-import { handleSpeech } from "../netlify/functions/speech.mjs";
+import { handleNarration } from "../relay/narration.mjs";
+import { handleSpeech } from "../relay/speech.mjs";
 
 const mp3 = readFileSync(resolve("lib/assets/switch.mp3"));
 

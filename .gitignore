@@ -57,3 +57,6 @@ node_modules/
 # Machine-specific mise overrides
 mise.local.toml
 mise.local.lock
+
+# Local Cloudflare deployment state
+.wrangler/
